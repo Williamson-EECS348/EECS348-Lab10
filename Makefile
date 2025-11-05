@@ -10,7 +10,7 @@ OBJ=$(patsubst $(SRC_DIR)/%.cpp, $(BUILD_DIR)/%.o, $(SRC))
 
 NAME=main
 
-.PHONY: all main clean always
+.PHONY: all main clean always debug
 
 all: always main
 
@@ -23,10 +23,13 @@ $(BUILD_DIR)/$(NAME).out: $(OBJ)
 	@$(CXX) $^ -o $@
 
 $(BUILD_DIR)/%.o: $(SRC_DIR)/%.cpp always
-	@$(CXX) -c $< -o $@
+	@$(CXX) $(CXXFLAGS) -c $< -o $@
 
 run: $(BUILD_DIR)/$(NAME).out
 	@$(BUILD_DIR)/$(NAME).out
 
 clean:
 	@rm -rf $(BUILD_DIR)
+
+debug: clean main
+	@gdb -tui $(BUILD_DIR)/$(NAME).out 
